@@ -11,7 +11,6 @@
     <tr>
         <td>{{ v.serie }}</td>
         <td>{{ v.dateMiseEnMarche | date}} </td>
-        <td>{{ v.modele }}</td>
         <td>{{ v.prixJour }}</td>
         <td><a href="{{ path("voitureDelete",{'id':v.id}) }}">Supprimer</a></td>
         <td><a href="{{ path("voitureUpdate",{'id':v.id}) }}">Mettre à jour </a></td>

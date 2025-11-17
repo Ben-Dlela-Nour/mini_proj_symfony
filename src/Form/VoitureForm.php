@@ -13,7 +13,6 @@ class VoitureForm extends AbstractType
         $builder
             ->add('serie', TextType::class)
             ->add('dateMiseEnMarche', DateType::class)
-            ->add('modele', TextType::class)
             ->add('prixJour', NumberType::class);
     }
 
