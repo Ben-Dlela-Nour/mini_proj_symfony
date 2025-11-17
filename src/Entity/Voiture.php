@@ -17,26 +17,27 @@ class Voiture
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $Serie = null;
+    private ?string $serie = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $Date_Mise_En_Marche = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $Modele = null;
-
     #[ORM\Column]
     private ?float $Prix_jour = null;
+
+    #[ORM\ManyToOne(inversedBy: 'voitures')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Modele $modele = null;
 
     /**
      * @var Collection<int, Location>
      */
     #[ORM\OneToMany(targetEntity: Location::class, mappedBy: 'voiture')]
-    private Collection $loc;
+    private Collection $locations;
 
     public function __construct()
     {
-        $this->loc = new ArrayCollection();
+        $this->locations = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -44,22 +45,14 @@ class Voiture
         return $this->id;
     }
 
-    public function setId(int $Id): static
-    {
-        $this->Id = $Id;
-
-        return $this;
-    }
-
     public function getSerie(): ?string
     {
-        return $this->Serie;
+        return $this->serie;
     }
 
-    public function setSerie(string $Serie): static
+    public function setSerie(string $serie): static
     {
-        $this->Serie = $Serie;
-
+        $this->serie = $serie;
         return $this;
     }
 
@@ -68,22 +61,9 @@ class Voiture
         return $this->Date_Mise_En_Marche;
     }
 
-    public function setDateMiseEnMarche(\DateTime $Date_Mise_En_Marche): static
+    public function setDateMiseEnMarche(\DateTime $date): static
     {
-        $this->Date_Mise_En_Marche = $Date_Mise_En_Marche;
-
-        return $this;
-    }
-
-    public function getModele(): ?string
-    {
-        return $this->Modele;
-    }
-
-    public function setModele(string $Modele): static
-    {
-        $this->Modele = $Modele;
-
+        $this->Date_Mise_En_Marche = $date;
         return $this;
     }
 
@@ -92,37 +72,46 @@ class Voiture
         return $this->Prix_jour;
     }
 
-    public function setPrixJour(float $Prix_jour): static
+    public function setPrixJour(float $prix): static
     {
-        $this->Prix_jour = $Prix_jour;
+        $this->Prix_jour = $prix;
+        return $this;
+    }
 
+    public function getModele(): ?Modele
+    {
+        return $this->modele;
+    }
+
+    public function setModele(?Modele $modele): static
+    {
+        $this->modele = $modele;
         return $this;
     }
 
     /**
      * @return Collection<int, Location>
      */
-    public function getLoc(): Collection
+    public function getLocations(): Collection
     {
-        return $this->loc;
+        return $this->locations;
     }
 
-    public function addLoc(Location $loc): static
+    public function addLocation(Location $location): static
     {
-        if (!$this->loc->contains($loc)) {
-            $this->loc->add($loc);
-            $loc->setVoiture($this);
+        if (!$this->locations->contains($location)) {
+            $this->locations->add($location);
+            $location->setVoiture($this);
         }
 
         return $this;
     }
 
-    public function removeLoc(Location $loc): static
+    public function removeLocation(Location $location): static
     {
-        if ($this->loc->removeElement($loc)) {
-            // set the owning side to null (unless already changed)
-            if ($loc->getVoiture() === $this) {
-                $loc->setVoiture(null);
+        if ($this->locations->removeElement($location)) {
+            if ($location->getVoiture() === $this) {
+                $location->setVoiture(null);
             }
         }
 

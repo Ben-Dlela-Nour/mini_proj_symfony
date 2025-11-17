@@ -1,11 +1,16 @@
 <?php
 
 namespace App\Form;
+
+use App\Entity\Voiture;
+use App\Entity\Modele;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+
 class VoitureForm extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options)
@@ -13,6 +18,12 @@ class VoitureForm extends AbstractType
         $builder
             ->add('serie', TextType::class)
             ->add('dateMiseEnMarche', DateType::class)
+            ->add('modele', EntityType::class, [
+                'class' => Modele::class,
+                'choice_label' => 'libelle',
+                'placeholder' => '--Choisir un modèle--',
+                'label' => 'Modèle'
+            ])
             ->add('prixJour', NumberType::class);
     }
 
@@ -21,4 +32,3 @@ class VoitureForm extends AbstractType
         return 'voiture';
     }
 }
-
